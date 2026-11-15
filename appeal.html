@@ -281,6 +281,8 @@
 </footer>
 
 <script>
+  const WORKER_URL = "https://server.lumerolumero19.workers.dev";
+
   const type = document.getElementById("type");
   const usernameLabel = document.getElementById("usernameLabel");
   const banField = document.getElementById("banField");
@@ -289,9 +291,27 @@
   const reason = document.getElementById("reason");
   const count = document.getElementById("count");
   const form = document.getElementById("appealForm");
+  const submitButton = form.querySelector(".submit");
+
+  const email = document.getElementById("email");
+  const emailError = document.getElementById("emailError");
+  const reasonError = document.getElementById("reasonError");
+
+  // 同じブラウザからの連続送信を制限するための識別トークン
+  let clientToken = localStorage.getItem("sizkAppealClientToken");
+
+  if (!clientToken) {
+    clientToken = crypto.randomUUID
+      ? crypto.randomUUID()
+      : "sizk-" + Date.now() + "-" +
+        Math.random().toString(36).slice(2);
+
+    localStorage.setItem("sizkAppealClientToken", clientToken);
+  }
 
   type.addEventListener("change", () => {
-    banField.style.display = type.value === "BAN" ? "block" : "none";
+    banField.style.display =
+      type.value === "BAN" ? "block" : "none";
 
     usernameLabel.textContent =
       type.value === "Discord Ban"
@@ -303,27 +323,71 @@
     count.textContent = reason.value.length;
   });
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const email = document.getElementById("email");
-    const emailError = document.getElementById("emailError");
-    const reasonError = document.getElementById("reasonError");
+    const emailValid =
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
 
-    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value);
     const reasonValid =
-      reason.value.length >= 1 && reason.value.length <= 1000;
+      reason.value.length >= 1 &&
+      reason.value.length <= 1000;
 
     emailError.style.display = emailValid ? "none" : "block";
     reasonError.style.display = reasonValid ? "none" : "block";
 
-    if (!type.value || !username.value.trim() ||
-        (type.value === "BAN" && !banId.value.trim()) ||
-        !emailValid || !reasonValid) {
+    if (
+      !type.value ||
+      !username.value.trim() ||
+      (type.value === "BAN" && !banId.value.trim()) ||
+      !emailValid ||
+      !reasonValid
+    ) {
       return;
     }
 
-    alert("送信機能は現在準備中です。");
+    submitButton.disabled = true;
+    submitButton.textContent = "送信中...";
+
+    const data = {
+      type: type.value,
+      username: username.value.trim(),
+      banId: type.value === "BAN" ? banId.value.trim() : "",
+      email: email.value.trim(),
+      reason: reason.value.trim(),
+      clientToken: clientToken
+    };
+
+    try {
+      const response = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.error || "送信に失敗しました。"
+        );
+      }
+
+      form.style.display = "none";
+      document.getElementById("success").style.display = "block";
+
+    } catch (error) {
+      alert(
+        error.message === "Failed to fetch"
+          ? "通信に失敗しました。時間をおいて再度お試しください。"
+          : error.message
+      );
+
+      submitButton.disabled = false;
+      submitButton.textContent = "異議申し立てを送信";
+    }
   });
 </script>
 

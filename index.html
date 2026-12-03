@@ -2,158 +2,460 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#3290ff">
-  <title>sizk | Minecraft Server</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #17345c;
-      background: #f4faff;
-    }
-    header {
-      padding: 18px 20px;
-      background: white;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 12px #17345c12;
-    }
-    .logo {
-      font-size: 27px;
-      font-weight: 900;
-      color: #3290ff;
-    }
-    .hero {
-      text-align: center;
-      padding: 75px 20px;
-      background: linear-gradient(135deg, #c5f2ff, #e5ffd8, #fff1ce);
-    }
-    .tag {
-      color: #2383df;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-    h1 {
-      font-size: clamp(48px, 12vw, 82px);
-      margin: 15px 0;
-      color: #3290ff;
-    }
-    .hero p {
-      line-height: 1.9;
-      max-width: 500px;
-      margin: 0 auto 25px;
-    }
-    .btn {
-      display: inline-block;
-      padding: 14px 24px;
-      margin: 5px;
-      border-radius: 30px;
-      background: #3290ff;
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    .btn.secondary {
-      background: white;
-      color: #2383df;
-    }
-    section {
-      padding: 40px 20px;
-      text-align: center;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 15px;
-      max-width: 900px;
-      margin: 25px auto;
-    }
-    .card {
-      background: white;
-      padding: 22px 14px;
-      border-radius: 18px;
-      box-shadow: 0 5px 20px #17345c0b;
-    }
-    .card .emoji { font-size: 32px; }
-    .card h3 { color: #2383df; }
-    footer {
-      padding: 25px;
-      text-align: center;
-      background: #17345c;
-      color: white;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="logo">💧 sizk</div>
-    <a class="btn" href="#info">サーバー情報</a>
-  </header>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080f20">
+<title>sizk | Minecraft PvP Network</title>
 
-  <main>
-    <div class="hero">
-      <div class="tag">MINECRAFT PVP SERVER</div>
-      <h1>sizk</h1>
-      <h2>仲間と、もっと強く。</h2>
-      <p>
-        新しいライバル、新しい仲間<br>
-        sizkで、自分だけのPvPストーリーを始めよう。
-      </p>
-      <a class="btn" href="#info">サーバー</a>
-      <a class="btn secondary" href="#support">サポート</a>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #080f20;
+  color: #f4f8ff;
+  line-height: 1.7;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 72px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(8,15,32,.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #55aaff;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 13px;
+  color: #aebbd0;
+}
+
+nav a:hover {
+  color: #55aaff;
+}
+
+.nav-button {
+  padding: 9px 19px;
+  border: 1px solid #3290ff;
+  border-radius: 7px;
+  color: #67b5ff;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 620px;
+  padding: 120px 20px 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #174a8540, transparent 55%),
+    linear-gradient(180deg, #0c1930, #080f20);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border: 1px solid #3290ff18;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 0 65px #3290ff08,
+              0 0 0 130px #3290ff05;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.tag {
+  display: inline-block;
+  color: #63b5ff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  padding: 7px 16px;
+  border: 1px solid #3290ff50;
+  border-radius: 30px;
+  background: #3290ff12;
+}
+
+.hero h1 {
+  font-size: clamp(75px, 15vw, 130px);
+  font-weight: 950;
+  line-height: 1.2;
+  letter-spacing: -5px;
+  margin: 20px 0 5px;
+  color: #ffffff;
+  text-shadow: 0 0 55px #3290ff35;
+}
+
+.hero h1 span {
+  color: #55aaff;
+}
+
+.hero h2 {
+  font-size: clamp(18px, 4vw, 26px);
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #a5b6ce;
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 27px;
+  border-radius: 7px;
+  background: #3290ff;
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.btn:hover {
+  background: #5aabff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #3290ff35;
+}
+
+.btn.secondary {
+  background: #ffffff08;
+  border: 1px solid #ffffff25;
+}
+
+.btn.secondary:hover {
+  background: #ffffff15;
+}
+
+/* COMMON SECTIONS */
+
+section {
+  padding: 85px 7%;
+  text-align: center;
+}
+
+.section-label {
+  color: #55aaff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+section h2 {
+  font-size: 32px;
+  margin: 8px 0 12px;
+  font-weight: 850;
+}
+
+.section-desc {
+  color: #94a5bd;
+  font-size: 14px;
+}
+
+/* CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+  max-width: 1050px;
+  margin: 38px auto 0;
+  text-align: left;
+}
+
+.card {
+  padding: 28px 24px;
+  background: linear-gradient(145deg, #14233b, #101b30);
+  border: 1px solid #ffffff12;
+  border-radius: 12px;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #3290ff70;
+  background: #172b49;
+}
+
+.card .emoji {
+  font-size: 29px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: #ffffff;
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+
+.card p {
+  color: #9aabc3;
+  font-size: 13px;
+}
+
+/* GAME MODES */
+
+#modes {
+  background: #0c1629;
+  border-top: 1px solid #ffffff0c;
+  border-bottom: 1px solid #ffffff0c;
+}
+
+.mode-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.mode-card::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  bottom: -45px;
+  width: 120px;
+  height: 120px;
+  background: #3290ff12;
+  border-radius: 50%;
+}
+
+/* SUPPORT */
+
+.support-box {
+  max-width: 700px;
+  margin: 30px auto 0;
+  padding: 40px 25px;
+  background: linear-gradient(135deg, #142e50, #101b30);
+  border: 1px solid #3290ff35;
+  border-radius: 14px;
+}
+
+.support-box p {
+  color: #a8b8ce;
+  font-size: 14px;
+  margin: 10px 0 25px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 20px;
+  text-align: center;
+  background: #060b17;
+  border-top: 1px solid #ffffff12;
+}
+
+.footer-logo {
+  color: #55aaff;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+footer p {
+  color: #70819a;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+  header {
+    padding: 0 5%;
+    height: 65px;
+  }
+
+  nav {
+    gap: 13px;
+    font-size: 11px;
+  }
+
+  .nav-button {
+    padding: 7px 10px;
+  }
+
+  .hero {
+    min-height: 560px;
+    padding: 90px 18px;
+  }
+
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+
+  section {
+    padding: 65px 6%;
+  }
+
+  section h2 {
+    font-size: 27px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">💧 sizk</div>
+  <nav>
+    <a href="#info">ABOUT</a>
+    <a href="#modes">MODES</a>
+    <a href="#support" class="nav-button">SUPPORT</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="tag">MINECRAFT PVP NETWORK</div>
+
+    <h1>si<span>zk</span></h1>
+
+    <h2>仲間と、もっと強く。</h2>
+
+    <p>
+      新しいライバル、新しい仲間。<br>
+      sizkで、自分だけのPvPストーリーを始めよう。
+    </p>
+
+    <div class="buttons">
+      <a href="#info" class="btn">EXPLORE SERVER →</a>
+      <a href="#support" class="btn secondary">SUPPORT</a>
+    </div>
+  </div>
+</div>
+
+<section id="info">
+  <div class="section-label">ABOUT US</div>
+  <h2>Welcome to sizk.</h2>
+  <p class="section-desc">
+    新しい戦い、新しい出会いがここから始まる。
+  </p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="emoji">⚔️</div>
+      <h3>PvP BATTLE</h3>
+      <p>実力を磨き、ライバルとの戦いに挑もう。</p>
     </div>
 
-    <section id="info">
-      <h2>-sizk-</h2>
-      <div class="cards">
-        <div class="card">
-          <div class="emoji">⚔️</div>
-          <h3>PvPバトル</h3>
-          <p>実力を磨き、勝利をつかもう！</p>
-        </div>
-        <div class="card">
-          <div class="emoji">🎮</div>
-          <h3>Java & Bedrock</h3>
-          <p>対応するエディションから参加！</p>
-        </div>
-        <div class="card">
-          <div class="emoji">🏆</div>
-          <h3>ランキング</h3>
-          <p>ランキング機能は準備中！</p>
-        </div>
-      </div>
-    </section>
+    <div class="card">
+      <div class="emoji">🎮</div>
+      <h3>CROSS PLAY</h3>
+      <p>Java & Bedrock Editionに対応。</p>
+    </div>
 
-    <section id="modes">
-      <h2>🎯 ゲームモード</h2>
-      <div class="cards">
-        <div class="card">
-          <div class="emoji">🥊</div>
-          <h3>1v1 Duel</h3>
-          <p>1対1でライバルと勝負！</p>
-        </div>
-        <div class="card">
-          <div class="emoji">⚔️</div>
-          <h3>Coming Soon</h3>
-          <p>新しいモードも順次追加予定！</p>
-        </div>
-      </div>
-    </section>
+    <div class="card">
+      <div class="emoji">🏆</div>
+      <h3>RANKING</h3>
+      <p>ランキング機能は準備中！</p>
+    </div>
 
-    <section id="support">
-      <h2>💬 サポート</h2>
-      <p>お問い合わせや異議申し立てはDiscordから。</p>
-      <p>Discordのリンク</p>
-    </section>
-  </main>
+  </div>
+</section>
 
-  <footer>
-    <p>© sizk Minecraft Server</p>
-    <p>Not affiliated with Mojang or Microsoft.</p>
-  </footer>
+<section id="modes">
+  <div class="section-label">GAME MODES</div>
+  <h2>Choose Your Battle.</h2>
+  <p class="section-desc">
+    自分のスタイルで戦いに挑もう。
+  </p>
+
+  <div class="cards">
+
+    <div class="card mode-card">
+      <div class="emoji">🥊</div>
+      <h3>1v1 DUEL</h3>
+      <p>1対1の真剣勝負。自分の実力を証明しよう。</p>
+    </div>
+
+    <div class="card mode-card">
+      <div class="emoji">⚔️</div>
+      <h3>COMING SOON</h3>
+      <p>新しいゲームモードを順次追加予定！</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="support">
+  <div class="section-label">NEED HELP?</div>
+  <h2>Support Center.</h2>
+
+  <div class="support-box">
+    <div class="emoji">💬</div>
+    <h3>困ったことがあればこちらへ。</h3>
+    <p>
+      お問い合わせや異議申し立ては<br>
+      公式Discordからご連絡ください。
+    </p>
+    <a href="#" class="btn">DISCORD →</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">sizk</div>
+  <p>© sizk Minecraft Server</p>
+  <p>Not affiliated with Mojang or Microsoft.</p>
+</footer>
+
 </body>
 </html>

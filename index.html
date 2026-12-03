@@ -474,7 +474,7 @@ footer p {
       type="button"
       aria-label="テーマを切り替える"
       title="テーマを切り替える"
-    >🌙</button>
+    >☽</button>
   </div>
 </header>
 
@@ -595,12 +595,12 @@ function setTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
 
   if (theme === "dark") {
-    toggle.textContent = "☀️";
+    toggle.textContent = "☀︎";
     toggle.setAttribute("aria-label", "ライトモードに切り替える");
     document.querySelector('meta[name="theme-color"]')
       .setAttribute("content", "#080f20");
   } else {
-    toggle.textContent = "🌙";
+    toggle.textContent = "☽";
     toggle.setAttribute("aria-label", "ダークモードに切り替える");
     document.querySelector('meta[name="theme-color"]')
       .setAttribute("content", "#f3f8ff");

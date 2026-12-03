@@ -4,10 +4,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080f20">
+<meta name="theme-color" content="#f3f8ff">
 <title>sizk | Minecraft PvP Network</title>
 
 <style>
+:root {
+  color-scheme: light;
+  --bg: #f3f8ff;
+  --surface: #ffffff;
+  --surface2: #eaf3ff;
+  --text: #183454;
+  --sub: #71849e;
+  --accent: #328eff;
+  --accent2: #68b5ff;
+  --border: #dceaff;
+  --header: rgba(255,255,255,.88);
+  --hero: linear-gradient(135deg,#e2f3ff,#f5f9ff,#e8f1ff);
+  --card-shadow: 0 8px 30px #3475b510;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #080f20;
+  --surface: #111f35;
+  --surface2: #172a46;
+  --text: #f1f6ff;
+  --sub: #9bacc5;
+  --accent: #55aaff;
+  --accent2: #83c3ff;
+  --border: #ffffff14;
+  --header: rgba(8,15,32,.9);
+  --hero: linear-gradient(135deg,#102b4b,#0b1830,#080f20);
+  --card-shadow: 0 8px 30px #00000020;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -20,9 +50,10 @@ html {
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background: #080f20;
-  color: #f4f8ff;
+  background: var(--bg);
+  color: var(--text);
   line-height: 1.7;
+  transition: background .3s, color .3s;
 }
 
 a {
@@ -41,67 +72,116 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(8,15,32,.88);
+  background: var(--header);
   backdrop-filter: blur(16px);
-  border-bottom: 1px solid #ffffff12;
+  border-bottom: 1px solid var(--border);
 }
 
 .logo {
   font-size: 25px;
-  font-weight: 900;
+  font-weight: 950;
   letter-spacing: 1px;
-  color: #55aaff;
-  text-decoration: none;
+  color: var(--accent);
   cursor: pointer;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
 }
 
 nav {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: 28px;
   font-size: 13px;
-  color: #aebbd0;
+  font-weight: 700;
+  color: var(--sub);
+}
+
+nav a {
+  transition: .2s;
 }
 
 nav a:hover {
-  color: #55aaff;
+  color: var(--accent);
 }
 
 .nav-button {
-  padding: 9px 19px;
-  border: 1px solid #3290ff;
-  border-radius: 7px;
-  color: #67b5ff;
+  padding: 9px 17px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--accent);
+}
+
+/* THEME BUTTON */
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.theme-toggle:hover {
+  transform: rotate(15deg);
+  border-color: var(--accent);
+  background: var(--surface2);
 }
 
 /* HERO */
 
 .hero {
-  min-height: 620px;
-  padding: 120px 20px 110px;
+  min-height: 610px;
+  padding: 110px 20px;
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
   text-align: center;
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 50% 45%, #174a8540, transparent 55%),
-    linear-gradient(180deg, #0c1930, #080f20);
+  background: var(--hero);
+  transition: background .3s;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .hero::before {
-  content: "";
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  border: 1px solid #3290ff18;
-  border-radius: 50%;
+  width: 430px;
+  height: 430px;
+  border: 1px solid var(--accent);
+  opacity: .12;
   top: 50%;
   left: 50%;
   transform: translate(-50%,-50%);
-  box-shadow: 0 0 0 65px #3290ff08,
-              0 0 0 130px #3290ff05;
+  box-shadow: 0 0 0 65px color-mix(in srgb, var(--accent) 7%, transparent),
+              0 0 0 130px color-mix(in srgb, var(--accent) 4%, transparent);
+}
+
+.hero::after {
+  width: 280px;
+  height: 280px;
+  background: var(--accent);
+  filter: blur(140px);
+  opacity: .13;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .hero-content {
@@ -111,40 +191,38 @@ nav a:hover {
 
 .tag {
   display: inline-block;
-  color: #63b5ff;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 4px;
-  padding: 7px 16px;
-  border: 1px solid #3290ff50;
+  padding: 8px 18px;
   border-radius: 30px;
-  background: #3290ff12;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
 }
 
 .hero h1 {
-  font-size: clamp(75px, 15vw, 130px);
-  font-weight: 950;
+  font-size: clamp(80px,15vw,135px);
   line-height: 1.2;
-  letter-spacing: -5px;
-  margin: 20px 0 5px;
-  color: #ffffff;
-  text-shadow: 0 0 55px #3290ff35;
+  font-weight: 950;
+  letter-spacing: -6px;
+  margin: 20px 0 0;
+  color: var(--text);
 }
 
 .hero h1 span {
-  color: #55aaff;
+  color: var(--accent);
 }
 
 .hero h2 {
-  font-size: clamp(18px, 4vw, 26px);
-  font-weight: 600;
-  margin-bottom: 15px;
+  font-size: clamp(18px,4vw,27px);
+  margin: 5px 0 15px;
 }
 
 .hero p {
-  color: #a5b6ce;
   font-size: 14px;
-  margin-bottom: 32px;
+  color: var(--sub);
+  margin-bottom: 30px;
 }
 
 .buttons {
@@ -157,30 +235,31 @@ nav a:hover {
 .btn {
   display: inline-block;
   padding: 13px 27px;
-  border-radius: 7px;
-  background: #3290ff;
+  border-radius: 9px;
+  background: var(--accent);
   color: white;
-  font-size: 14px;
-  font-weight: 800;
-  transition: .2s;
+  font-size: 13px;
+  font-weight: 850;
+  transition: .25s;
 }
 
 .btn:hover {
-  background: #5aabff;
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px #3290ff35;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px #328eff40;
+  background: var(--accent2);
 }
 
 .btn.secondary {
-  background: #ffffff08;
-  border: 1px solid #ffffff25;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border);
 }
 
 .btn.secondary:hover {
-  background: #ffffff15;
+  background: var(--surface2);
 }
 
-/* COMMON SECTIONS */
+/* SECTIONS */
 
 section {
   padding: 85px 7%;
@@ -188,7 +267,7 @@ section {
 }
 
 .section-label {
-  color: #55aaff;
+  color: var(--accent);
   font-size: 11px;
   font-weight: 900;
   letter-spacing: 4px;
@@ -197,11 +276,11 @@ section {
 section h2 {
   font-size: 32px;
   margin: 8px 0 12px;
-  font-weight: 850;
+  font-weight: 900;
 }
 
 .section-desc {
-  color: #94a5bd;
+  color: var(--sub);
   font-size: 14px;
 }
 
@@ -209,49 +288,48 @@ section h2 {
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 20px;
   max-width: 1050px;
   margin: 38px auto 0;
   text-align: left;
 }
 
 .card {
-  padding: 28px 24px;
-  background: linear-gradient(145deg, #14233b, #101b30);
-  border: 1px solid #ffffff12;
-  border-radius: 12px;
+  padding: 30px 25px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
   transition: .25s;
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  border-color: #3290ff70;
-  background: #172b49;
+  transform: translateY(-7px);
+  border-color: var(--accent);
 }
 
 .card .emoji {
-  font-size: 29px;
+  font-size: 31px;
   margin-bottom: 15px;
 }
 
 .card h3 {
-  color: #ffffff;
-  font-size: 18px;
+  font-size: 17px;
+  font-weight: 850;
   margin-bottom: 7px;
 }
 
 .card p {
-  color: #9aabc3;
+  color: var(--sub);
   font-size: 13px;
 }
 
 /* GAME MODES */
 
 #modes {
-  background: #0c1629;
-  border-top: 1px solid #ffffff0c;
-  border-bottom: 1px solid #ffffff0c;
+  background: var(--surface2);
+  transition: background .3s;
 }
 
 .mode-card {
@@ -262,76 +340,94 @@ section h2 {
 .mode-card::after {
   content: "";
   position: absolute;
-  right: -30px;
-  bottom: -45px;
-  width: 120px;
-  height: 120px;
-  background: #3290ff12;
+  width: 100px;
+  height: 100px;
   border-radius: 50%;
+  background: var(--accent);
+  opacity: .07;
+  right: -30px;
+  bottom: -35px;
+  pointer-events: none;
 }
 
 /* SUPPORT */
 
 .support-box {
   max-width: 700px;
-  margin: 30px auto 0;
-  padding: 40px 25px;
-  background: linear-gradient(135deg, #142e50, #101b30);
-  border: 1px solid #3290ff35;
-  border-radius: 14px;
+  margin: 32px auto 0;
+  padding: 42px 25px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+}
+
+.support-box .emoji {
+  font-size: 35px;
+  margin-bottom: 10px;
 }
 
 .support-box p {
-  color: #a8b8ce;
+  color: var(--sub);
   font-size: 14px;
-  margin: 10px 0 25px;
+  margin: 12px 0 25px;
 }
 
 /* FOOTER */
 
 footer {
-  padding: 35px 20px;
+  padding: 38px 20px;
   text-align: center;
-  background: #060b17;
-  border-top: 1px solid #ffffff12;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
 }
 
 .footer-logo {
-  color: #55aaff;
-  font-size: 22px;
-  font-weight: 900;
+  color: var(--accent);
+  font-size: 23px;
+  font-weight: 950;
 }
 
 footer p {
-  color: #70819a;
+  color: var(--sub);
   font-size: 11px;
   margin-top: 7px;
 }
 
 /* MOBILE */
 
-@media(max-width: 600px) {
+@media(max-width:600px) {
   header {
-    padding: 0 5%;
     height: 65px;
+    padding: 0 5%;
+  }
+
+  .header-right {
+    gap: 12px;
   }
 
   nav {
-    gap: 13px;
-    font-size: 11px;
+    gap: 12px;
+    font-size: 10px;
   }
 
   .nav-button {
-    padding: 7px 10px;
+    padding: 7px 9px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
   }
 
   .hero {
-    min-height: 560px;
+    min-height: 540px;
     padding: 90px 18px;
   }
 
   .hero h1 {
-    letter-spacing: -3px;
+    letter-spacing: -4px;
   }
 
   section {
@@ -346,26 +442,47 @@ footer p {
     grid-template-columns: 1fr;
   }
 }
+
+@media(max-width:380px) {
+  nav {
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <!-- ロゴを押すとトップページへ戻る -->
   <a href="/" class="logo">💧 sizk</a>
 
-  <nav>
-    <a href="#info">ABOUT</a>
-    <a href="#modes">MODES</a>
-    <a href="#support" class="nav-button">SUPPORT</a>
-  </nav>
+  <div class="header-right">
+    <nav>
+      <a href="#info">ABOUT</a>
+      <a href="#modes">MODES</a>
+      <a href="#support" class="nav-button">SUPPORT</a>
+    </nav>
+
+    <button
+      class="theme-toggle"
+      id="themeToggle"
+      type="button"
+      aria-label="テーマを切り替える"
+      title="テーマを切り替える"
+    >🌙</button>
+  </div>
 </header>
 
 <main>
 
 <div class="hero">
   <div class="hero-content">
+
     <div class="tag">MINECRAFT PVP NETWORK</div>
 
     <h1>si<span>zk</span></h1>
@@ -381,12 +498,15 @@ footer p {
       <a href="#info" class="btn">EXPLORE SERVER →</a>
       <a href="#support" class="btn secondary">SUPPORT</a>
     </div>
+
   </div>
 </div>
 
 <section id="info">
+
   <div class="section-label">ABOUT US</div>
   <h2>Welcome to sizk.</h2>
+
   <p class="section-desc">
     新しい戦い、新しい出会いがここから始まる。
   </p>
@@ -415,8 +535,10 @@ footer p {
 </section>
 
 <section id="modes">
+
   <div class="section-label">GAME MODES</div>
   <h2>Choose Your Battle.</h2>
+
   <p class="section-desc">
     自分のスタイルで戦いに挑もう。
   </p>
@@ -439,18 +561,23 @@ footer p {
 </section>
 
 <section id="support">
+
   <div class="section-label">NEED HELP?</div>
   <h2>Support Center.</h2>
 
   <div class="support-box">
     <div class="emoji">💬</div>
+
     <h3>困ったことがあればこちらへ。</h3>
+
     <p>
       お問い合わせや異議申し立ては<br>
       公式Discordからご連絡ください。
     </p>
+
     <a href="#" class="btn">DISCORD →</a>
   </div>
+
 </section>
 
 </main>
@@ -460,6 +587,45 @@ footer p {
   <p>© sizk Minecraft Server</p>
   <p>Not affiliated with Mojang or Microsoft.</p>
 </footer>
+
+<script>
+const toggle = document.getElementById("themeToggle");
+
+function setTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+
+  if (theme === "dark") {
+    toggle.textContent = "☀️";
+    toggle.setAttribute("aria-label", "ライトモードに切り替える");
+    document.querySelector('meta[name="theme-color"]')
+      .setAttribute("content", "#080f20");
+  } else {
+    toggle.textContent = "🌙";
+    toggle.setAttribute("aria-label", "ダークモードに切り替える");
+    document.querySelector('meta[name="theme-color"]')
+      .setAttribute("content", "#f3f8ff");
+  }
+
+  try {
+    localStorage.setItem("sizk-theme", theme);
+  } catch (e) {}
+}
+
+let savedTheme = "light";
+
+try {
+  savedTheme = localStorage.getItem("sizk-theme") || "light";
+} catch (e) {}
+
+setTheme(savedTheme);
+
+toggle.addEventListener("click", () => {
+  const currentTheme =
+    document.documentElement.getAttribute("data-theme");
+
+  setTheme(currentTheme === "dark" ? "light" : "dark");
+});
+</script>
 
 </body>
 </html>

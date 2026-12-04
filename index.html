@@ -399,6 +399,26 @@ section h2 {
   overflow-wrap: anywhere;
 }
 
+/* NEWS TEXT FORMATTING */
+
+.news-content strong,
+.news-title strong {
+  color: var(--text);
+  font-weight: 900;
+}
+
+.news-content em,
+.news-title em {
+  font-style: italic;
+}
+
+.news-small {
+  color: var(--sub);
+  font-size: .82em;
+  font-weight: 400;
+  opacity: .85;
+}
+
 .news-message {
   color: var(--sub);
   font-size: 13px;
@@ -425,6 +445,11 @@ section h2 {
 .news-reload:hover {
   background: var(--accent);
   color: white;
+}
+
+.news-reload:disabled {
+  opacity: .6;
+  cursor: wait;
 }
 
 /* GAME MODES */
@@ -787,6 +812,64 @@ const NEWS_API =
 const newsList = document.getElementById("newsList");
 const newsReload = document.getElementById("newsReload");
 
+/* NEWS TEXT FORMATTER */
+
+function renderNewsText(element, value) {
+  element.replaceChildren();
+
+  const text = String(value || "");
+
+  const pattern = /(\*\*[\s\S]+?\*\*|\*[^*\n]+?\*|_[^_\n]+_|##[\s\S]+?##)/g;
+
+  let lastIndex = 0;
+  let match;
+
+  function appendPlainText(target, plainText) {
+    const lines = plainText.split("\n");
+
+    lines.forEach((line, index) => {
+      if (index > 0) {
+        target.appendChild(document.createElement("br"));
+      }
+
+      if (line) {
+        target.appendChild(document.createTextNode(line));
+      }
+    });
+  }
+
+  while ((match = pattern.exec(text)) !== null) {
+    appendPlainText(
+      element,
+      text.slice(lastIndex, match.index)
+    );
+
+    const token = match[0];
+    let formatted;
+
+    if (token.startsWith("**")) {
+      formatted = document.createElement("strong");
+      formatted.textContent = token.slice(2, -2);
+
+    } else if (token.startsWith("##")) {
+      formatted = document.createElement("span");
+      formatted.className = "news-small";
+      formatted.textContent = token.slice(2, -2);
+
+    } else {
+      formatted = document.createElement("em");
+      formatted.textContent = token.slice(1, -1);
+    }
+
+    element.appendChild(formatted);
+
+    lastIndex = pattern.lastIndex;
+  }
+
+  appendPlainText(element, text.slice(lastIndex));
+}
+
+
 function formatNewsDate(value) {
   if (!value) return "";
 
@@ -802,6 +885,7 @@ function formatNewsDate(value) {
     day: "2-digit"
   }).format(date);
 }
+
 
 function createNewsItem(news) {
   const article = document.createElement("article");
@@ -820,11 +904,11 @@ function createNewsItem(news) {
 
   const title = document.createElement("h3");
   title.className = "news-title";
-  title.textContent = news.title || "";
+  renderNewsText(title, news.title || "");
 
   const content = document.createElement("p");
   content.className = "news-content";
-  content.textContent = news.content || "";
+  renderNewsText(content, news.content || "");
 
   meta.appendChild(category);
   meta.appendChild(date);
@@ -835,6 +919,7 @@ function createNewsItem(news) {
 
   return article;
 }
+
 
 async function loadNews() {
   newsList.replaceChildren();

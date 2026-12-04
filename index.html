@@ -46,6 +46,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 85px;
 }
 
 body {
@@ -108,6 +109,7 @@ nav {
 
 nav a {
   transition: .2s;
+  white-space: nowrap;
 }
 
 nav a:hover {
@@ -136,6 +138,7 @@ nav a:hover {
   font-size: 20px;
   cursor: pointer;
   transition: .25s;
+  flex-shrink: 0;
 }
 
 .theme-toggle:hover {
@@ -291,6 +294,136 @@ section h2 {
   font-size: 14px;
 }
 
+/* NEWS */
+
+#news {
+  background: var(--bg);
+}
+
+.news-header {
+  max-width: 1050px;
+  margin: 0 auto 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+}
+
+.news-header h2 {
+  margin-bottom: 0;
+}
+
+.news-reload {
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+  white-space: nowrap;
+}
+
+.news-reload:hover {
+  border-color: var(--accent);
+  background: var(--surface2);
+}
+
+.news-reload:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.news-list {
+  max-width: 1050px;
+  margin: 0 auto;
+  display: grid;
+  gap: 15px;
+  text-align: left;
+}
+
+.news-item {
+  padding: 24px 27px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  transition: .2s;
+}
+
+.news-item:hover {
+  border-color: var(--accent);
+}
+
+.news-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.news-category {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--surface2);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.news-date {
+  color: var(--sub);
+  font-size: 11px;
+}
+
+.news-title {
+  font-size: 18px;
+  font-weight: 850;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.news-content {
+  color: var(--sub);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.news-content strong,
+.news-title strong {
+  color: var(--text);
+  font-weight: 900;
+}
+
+.news-content em,
+.news-title em {
+  font-style: italic;
+}
+
+.news-small {
+  color: var(--sub);
+  font-size: .82em;
+  font-weight: 400;
+  opacity: .85;
+}
+
+.news-status {
+  padding: 35px 20px;
+  text-align: center;
+  color: var(--sub);
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
 /* CARDS */
 
 .cards {
@@ -330,126 +463,6 @@ section h2 {
 .card p {
   color: var(--sub);
   font-size: 13px;
-}
-
-/* NEWS */
-
-#news {
-  background: var(--surface2);
-  transition: background .3s;
-}
-
-.news-list {
-  max-width: 850px;
-  margin: 38px auto 0;
-  display: grid;
-  gap: 15px;
-  text-align: left;
-}
-
-.news-item {
-  padding: 23px 25px;
-  border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--card-shadow);
-  transition: .25s;
-}
-
-.news-item:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-}
-
-.news-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.news-category {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 20px;
-  background: var(--surface2);
-  color: var(--accent);
-  font-size: 10px;
-  font-weight: 900;
-  letter-spacing: 1px;
-}
-
-.news-date {
-  color: var(--sub);
-  font-size: 11px;
-}
-
-.news-title {
-  font-size: 17px;
-  font-weight: 850;
-  margin-bottom: 7px;
-  overflow-wrap: anywhere;
-}
-
-.news-content {
-  color: var(--sub);
-  font-size: 13px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-/* NEWS TEXT FORMATTING */
-
-.news-content strong,
-.news-title strong {
-  color: var(--text);
-  font-weight: 900;
-}
-
-.news-content em,
-.news-title em {
-  font-style: italic;
-}
-
-.news-small {
-  color: var(--sub);
-  font-size: .82em;
-  font-weight: 400;
-  opacity: .85;
-}
-
-.news-message {
-  color: var(--sub);
-  font-size: 13px;
-  padding: 30px 15px;
-  text-align: center;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-}
-
-.news-reload {
-  margin-top: 22px;
-  padding: 10px 20px;
-  border: 1px solid var(--accent);
-  border-radius: 9px;
-  background: transparent;
-  color: var(--accent);
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.news-reload:hover {
-  background: var(--accent);
-  color: white;
-}
-
-.news-reload:disabled {
-  opacity: .6;
-  cursor: wait;
 }
 
 /* GAME MODES */
@@ -552,7 +565,6 @@ footer p {
     height: 34px;
     font-size: 16px;
     border-radius: 10px;
-    flex-shrink: 0;
   }
 
   .hero {
@@ -576,8 +588,20 @@ footer p {
     grid-template-columns: 1fr;
   }
 
+  .news-header {
+    align-items: flex-start;
+  }
+
+  .news-header h2 {
+    font-size: 25px;
+  }
+
   .news-item {
     padding: 20px;
+  }
+
+  .news-title {
+    font-size: 16px;
   }
 }
 
@@ -627,6 +651,8 @@ footer p {
 
 <main>
 
+<!-- HERO -->
+
 <div class="hero">
   <div class="hero-content">
 
@@ -653,20 +679,18 @@ footer p {
 
 <section id="news">
 
-  <div class="section-label">LATEST NEWS</div>
-  <h2>What's New?</h2>
+  <div class="section-label">LATEST UPDATES</div>
 
-  <p class="section-desc">
-    sizkからのお知らせをチェックしよう。
-  </p>
-
-  <div id="newsList" class="news-list">
-    <div class="news-message">NEWSを読み込んでいます...</div>
+  <div class="news-header">
+    <h2>sizk NEWS.</h2>
+    <button class="news-reload" id="newsReload" type="button">
+      ↻ 更新
+    </button>
   </div>
 
-  <button id="newsReload" class="news-reload" type="button">
-    ↻ NEWSを更新
-  </button>
+  <div class="news-list" id="newsList">
+    <div class="news-status">NEWSを読み込んでいます...</div>
+  </div>
 
 </section>
 
@@ -746,10 +770,17 @@ footer p {
 
     <p>
       お問い合わせや異議申し立ては<br>
-      公式Discordからご連絡ください。
+      専用フォームからご連絡ください。
     </p>
 
-    <a href="#" class="btn">DISCORD →</a>
+    <a
+      href="https://sizk.pages.dev/appeal"
+      class="btn"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      お問い合わせ・異議申し立て →
+    </a>
   </div>
 
 </section>
@@ -804,22 +835,28 @@ toggle.addEventListener("click", () => {
 });
 
 
-/* NEWS API */
+/* NEWS */
 
 const NEWS_API =
-  "https://sizk-news-api.lumerolumero19.workers.dev";
+  "https://sizk-news-api.lumerolumero19.workers.dev/news";
 
 const newsList = document.getElementById("newsList");
 const newsReload = document.getElementById("newsReload");
 
-/* NEWS TEXT FORMATTER */
+
+/* NEWS TEXT FORMATTER
+   **text** = bold
+   *text* = italic
+   _text_ = italic
+   ##text## = small text
+*/
 
 function renderNewsText(element, value) {
   element.replaceChildren();
 
   const text = String(value || "");
-
-  const pattern = /(\*\*[\s\S]+?\*\*|\*[^*\n]+?\*|_[^_\n]+_|##[\s\S]+?##)/g;
+  const pattern =
+    /(\*\*[\s\S]+?\*\*|\*[^*\n]+?\*|_[^_\n]+_|##[\s\S]+?##)/g;
 
   let lastIndex = 0;
   let match;
@@ -862,7 +899,6 @@ function renderNewsText(element, value) {
     }
 
     element.appendChild(formatted);
-
     lastIndex = pattern.lastIndex;
   }
 
@@ -870,13 +906,19 @@ function renderNewsText(element, value) {
 }
 
 
+/* DATE FORMATTER */
+
 function formatNewsDate(value) {
   if (!value) return "";
 
-  const date = new Date(value.replace(" ", "T") + "Z");
+  const normalized = String(value).includes("T")
+    ? String(value)
+    : String(value).replace(" ", "T") + "Z";
+
+  const date = new Date(normalized);
 
   if (Number.isNaN(date.getTime())) {
-    return value;
+    return String(value);
   }
 
   return new Intl.DateTimeFormat("ja-JP", {
@@ -887,6 +929,8 @@ function formatNewsDate(value) {
 }
 
 
+/* CREATE NEWS ITEM */
+
 function createNewsItem(news) {
   const article = document.createElement("article");
   article.className = "news-item";
@@ -896,22 +940,22 @@ function createNewsItem(news) {
 
   const category = document.createElement("span");
   category.className = "news-category";
-  category.textContent = news.category || "INFO";
+  category.textContent = String(news.category || "INFO");
 
   const date = document.createElement("span");
   date.className = "news-date";
   date.textContent = formatNewsDate(news.created_at);
 
+  meta.appendChild(category);
+  meta.appendChild(date);
+
   const title = document.createElement("h3");
   title.className = "news-title";
   renderNewsText(title, news.title || "");
 
-  const content = document.createElement("p");
+  const content = document.createElement("div");
   content.className = "news-content";
   renderNewsText(content, news.content || "");
-
-  meta.appendChild(category);
-  meta.appendChild(date);
 
   article.appendChild(meta);
   article.appendChild(title);
@@ -921,34 +965,41 @@ function createNewsItem(news) {
 }
 
 
+/* LOAD NEWS */
+
 async function loadNews() {
-  newsList.replaceChildren();
-
-  const loading = document.createElement("div");
-  loading.className = "news-message";
-  loading.textContent = "NEWSを読み込んでいます...";
-  newsList.appendChild(loading);
-
   newsReload.disabled = true;
   newsReload.textContent = "読み込み中...";
 
+  newsList.replaceChildren();
+
+  const loading = document.createElement("div");
+  loading.className = "news-status";
+  loading.textContent = "NEWSを読み込んでいます...";
+  newsList.appendChild(loading);
+
   try {
-    const response = await fetch(`${NEWS_API}/news`, {
-      method: "GET"
+    const response = await fetch(NEWS_API, {
+      method: "GET",
+      cache: "no-store"
     });
 
     if (!response.ok) {
-      throw new Error("NEWS API error");
+      throw new Error("NEWSの取得に失敗しました。");
     }
 
     const data = await response.json();
 
+    if (!Array.isArray(data)) {
+      throw new Error("NEWSデータの形式が正しくありません。");
+    }
+
     newsList.replaceChildren();
 
-    if (!Array.isArray(data) || data.length === 0) {
+    if (data.length === 0) {
       const empty = document.createElement("div");
-      empty.className = "news-message";
-      empty.textContent = "現在お知らせはありません。";
+      empty.className = "news-status";
+      empty.textContent = "現在、お知らせはありません。";
       newsList.appendChild(empty);
       return;
     }
@@ -958,20 +1009,20 @@ async function loadNews() {
     });
 
   } catch (error) {
+    console.error("NEWS Error:", error);
+
     newsList.replaceChildren();
 
-    const message = document.createElement("div");
-    message.className = "news-message";
-    message.textContent =
+    const errorMessage = document.createElement("div");
+    errorMessage.className = "news-status";
+    errorMessage.textContent =
       "NEWSを読み込めませんでした。時間をおいて再度お試しください。";
 
-    newsList.appendChild(message);
-
-    console.error("NEWS loading error:", error);
+    newsList.appendChild(errorMessage);
 
   } finally {
     newsReload.disabled = false;
-    newsReload.textContent = "↻ NEWSを更新";
+    newsReload.textContent = "↻ 更新";
   }
 }
 

@@ -169,8 +169,9 @@ nav a:hover {
   top: 50%;
   left: 50%;
   transform: translate(-50%,-50%);
-  box-shadow: 0 0 0 65px color-mix(in srgb, var(--accent) 7%, transparent),
-              0 0 0 130px color-mix(in srgb, var(--accent) 4%, transparent);
+  box-shadow:
+    0 0 0 65px color-mix(in srgb, var(--accent) 7%, transparent),
+    0 0 0 130px color-mix(in srgb, var(--accent) 4%, transparent);
 }
 
 .hero::after {
@@ -325,6 +326,101 @@ section h2 {
   font-size: 13px;
 }
 
+/* NEWS */
+
+#news {
+  background: var(--surface2);
+  transition: background .3s;
+}
+
+.news-list {
+  max-width: 850px;
+  margin: 38px auto 0;
+  display: grid;
+  gap: 15px;
+  text-align: left;
+}
+
+.news-item {
+  padding: 23px 25px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  transition: .25s;
+}
+
+.news-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.news-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.news-category {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: var(--surface2);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.news-date {
+  color: var(--sub);
+  font-size: 11px;
+}
+
+.news-title {
+  font-size: 17px;
+  font-weight: 850;
+  margin-bottom: 7px;
+  overflow-wrap: anywhere;
+}
+
+.news-content {
+  color: var(--sub);
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.news-message {
+  color: var(--sub);
+  font-size: 13px;
+  padding: 30px 15px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.news-reload {
+  margin-top: 22px;
+  padding: 10px 20px;
+  border: 1px solid var(--accent);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.news-reload:hover {
+  background: var(--accent);
+  color: white;
+}
+
 /* GAME MODES */
 
 #modes {
@@ -441,6 +537,10 @@ footer p {
   .cards {
     grid-template-columns: 1fr;
   }
+
+  .news-item {
+    padding: 20px;
+  }
 }
 
 @media(max-width:380px) {
@@ -463,6 +563,7 @@ footer p {
 
   <div class="header-right">
     <nav>
+      <a href="#news">NEWS</a>
       <a href="#info">ABOUT</a>
       <a href="#modes">MODES</a>
       <a href="#support" class="nav-button">SUPPORT</a>
@@ -502,6 +603,29 @@ footer p {
   </div>
 </div>
 
+<!-- NEWS -->
+
+<section id="news">
+
+  <div class="section-label">LATEST NEWS</div>
+  <h2>What's New?</h2>
+
+  <p class="section-desc">
+    sizkからのお知らせをチェックしよう。
+  </p>
+
+  <div id="newsList" class="news-list">
+    <div class="news-message">NEWSを読み込んでいます...</div>
+  </div>
+
+  <button id="newsReload" class="news-reload" type="button">
+    ↻ NEWSを更新
+  </button>
+
+</section>
+
+<!-- ABOUT -->
+
 <section id="info">
 
   <div class="section-label">ABOUT US</div>
@@ -534,6 +658,8 @@ footer p {
   </div>
 </section>
 
+<!-- GAME MODES -->
+
 <section id="modes">
 
   <div class="section-label">GAME MODES</div>
@@ -559,6 +685,8 @@ footer p {
 
   </div>
 </section>
+
+<!-- SUPPORT -->
 
 <section id="support">
 
@@ -589,6 +717,9 @@ footer p {
 </footer>
 
 <script>
+
+/* THEME */
+
 const toggle = document.getElementById("themeToggle");
 
 function setTheme(theme) {
@@ -625,6 +756,123 @@ toggle.addEventListener("click", () => {
 
   setTheme(currentTheme === "dark" ? "light" : "dark");
 });
+
+
+/* NEWS API */
+
+const NEWS_API =
+  "https://sizk-news-api.lumerolumero19.workers.dev";
+
+const newsList = document.getElementById("newsList");
+const newsReload = document.getElementById("newsReload");
+
+function formatNewsDate(value) {
+  if (!value) return "";
+
+  const date = new Date(value.replace(" ", "T") + "Z");
+
+  if (Number.isNaN(date.getTime())) {
+    return value;
+  }
+
+  return new Intl.DateTimeFormat("ja-JP", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+  }).format(date);
+}
+
+function createNewsItem(news) {
+  const article = document.createElement("article");
+  article.className = "news-item";
+
+  const meta = document.createElement("div");
+  meta.className = "news-meta";
+
+  const category = document.createElement("span");
+  category.className = "news-category";
+  category.textContent = news.category || "INFO";
+
+  const date = document.createElement("span");
+  date.className = "news-date";
+  date.textContent = formatNewsDate(news.created_at);
+
+  const title = document.createElement("h3");
+  title.className = "news-title";
+  title.textContent = news.title || "";
+
+  const content = document.createElement("p");
+  content.className = "news-content";
+  content.textContent = news.content || "";
+
+  meta.appendChild(category);
+  meta.appendChild(date);
+
+  article.appendChild(meta);
+  article.appendChild(title);
+  article.appendChild(content);
+
+  return article;
+}
+
+async function loadNews() {
+  newsList.replaceChildren();
+
+  const loading = document.createElement("div");
+  loading.className = "news-message";
+  loading.textContent = "NEWSを読み込んでいます...";
+  newsList.appendChild(loading);
+
+  newsReload.disabled = true;
+  newsReload.textContent = "読み込み中...";
+
+  try {
+    const response = await fetch(`${NEWS_API}/news`, {
+      method: "GET"
+    });
+
+    if (!response.ok) {
+      throw new Error("NEWS API error");
+    }
+
+    const data = await response.json();
+
+    newsList.replaceChildren();
+
+    if (!Array.isArray(data) || data.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "news-message";
+      empty.textContent = "現在お知らせはありません。";
+      newsList.appendChild(empty);
+      return;
+    }
+
+    data.slice(0, 5).forEach(news => {
+      newsList.appendChild(createNewsItem(news));
+    });
+
+  } catch (error) {
+    newsList.replaceChildren();
+
+    const message = document.createElement("div");
+    message.className = "news-message";
+    message.textContent =
+      "NEWSを読み込めませんでした。時間をおいて再度お試しください。";
+
+    newsList.appendChild(message);
+
+    console.error("NEWS loading error:", error);
+
+  } finally {
+    newsReload.disabled = false;
+    newsReload.textContent = "↻ NEWSを更新";
+  }
+}
+
+newsReload.addEventListener("click", loadNews);
+
+loadNews();
+
 </script>
 
 </body>

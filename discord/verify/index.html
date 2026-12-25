@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sizk | Discord Verification</title>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #080f20;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.card {
+  width: min(340px, 85%);
+  padding: 32px 24px;
+  border: 1px solid #263b5d;
+  border-radius: 18px;
+  background: #111d32;
+  text-align: center;
+}
+h1 { color: #55aaff; }
+p { color: #b9c9df; }
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 9px;
+  background: #328eff;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>sizk</h1>
+  <h2>Discord Verification</h2>
+  <p>認証を完了してDiscordに参加しよう。</p>
+
+  <form method="POST"
+    action="https://discordbot-xokk.onrender.com/verify/start">
+
+    <div class="cf-turnstile"
+      data-sitekey="0x4AAAAAAGufXtdxCZtxDdFa"
+      data-callback="onVerified"
+      data-expired-callback="onExpired">
+    </div>
+
+    <button id="submit" type="submit" disabled>
+      Discordで認証する
+    </button>
+  </form>
+</div>
+
+<script>
+function onVerified() {
+  document.getElementById("submit").disabled = false;
+}
+function onExpired() {
+  document.getElementById("submit").disabled = true;
+}
+</script>
+</body>
+</html>
